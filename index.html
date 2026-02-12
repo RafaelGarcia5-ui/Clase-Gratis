@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clase gratuita + Preventa | Rafael García</title>
+  <meta name="description" content="Clase gratuita en vídeo + acceso a preventa del pack de 5 mentorías. Diseño premium oscuro/dorado. CTA a WhatsApp." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#07070A;
+      --panel:#0C0C11;
+      --panel2:#0A0A0F;
+      --text:#EAEAF0;
+      --muted:#B7B7C3;
+      --gold:#C8A04A;
+      --gold2:#F2D28A;
+      --line:rgba(200,160,74,.22);
+      --line2:rgba(234,234,240,.10);
+      --shadow: 0 18px 45px rgba(0,0,0,.60);
+      --radius: 18px;
+      --radius2: 14px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: Montserrat, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height:1.35;
+      background:
+        radial-gradient(900px 520px at 18% -8%, rgba(200,160,74,.20), transparent 62%),
+        radial-gradient(740px 420px at 92% 10%, rgba(242,210,138,.14), transparent 58%),
+        linear-gradient(180deg, #050507, var(--bg));
+    }
+    a{color:inherit}
+    .wrap{max-width:1080px; margin:0 auto; padding:34px 18px 72px}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex; flex-direction:column; gap:2px;
+    }
+    .brand .name{
+      font-weight:800; letter-spacing:.3px; font-size:14px; color:rgba(234,234,240,.85);
+    }
+    .brand .tag{
+      font-size:12px; color:rgba(234,234,240,.55);
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:10px;
+      border:1px solid var(--line);
+      background:rgba(12,12,17,.65);
+      padding:10px 14px; border-radius:999px;
+      color:var(--muted); font-weight:700; font-size:12.5px;
+      box-shadow: var(--shadow);
+      white-space:nowrap;
+    }
+    .dot{width:8px; height:8px; border-radius:50%; background:var(--gold)}
+    h1{
+      font-family:"Playfair Display", serif;
+      font-size: clamp(34px, 4.2vw, 58px);
+      margin:16px 0 10px;
+      letter-spacing:.2px;
+    }
+    .sub{
+      color:var(--muted);
+      font-size: clamp(15px, 2.2vw, 18px);
+      max-width:820px;
+      margin:0;
+    }
+
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:14px 18px; border-radius:14px;
+      border:1px solid rgba(200,160,74,.35);
+      background:linear-gradient(180deg, rgba(200,160,74,.22), rgba(200,160,74,.10));
+      color:var(--text); text-decoration:none; font-weight:900;
+      box-shadow: var(--shadow);
+      transition: transform .08s ease, filter .08s ease;
+    }
+    .btn:hover{transform: translateY(-1px); filter:brightness(1.06)}
+    .btn.secondary{
+      background:transparent;
+      border:1px solid rgba(234,234,240,.14);
+      color:var(--muted);
+      font-weight:800;
+      box-shadow:none;
+    }
+    .btn.small{padding:12px 14px; border-radius:12px; font-weight:900}
+    .micro{
+      margin-top:10px;
+      color:rgba(234,234,240,.55);
+      font-size:12.5px;
+    }
+
+    .grid{display:grid; grid-template-columns: 1.2fr .8fr; gap:18px; margin-top:26px}
+    @media (max-width: 920px){ .grid{grid-template-columns: 1fr} .badge{display:none} }
+
+    .card{
+      background:linear-gradient(180deg, rgba(12,12,17,.94), rgba(10,10,15,.88));
+      border:1px solid rgba(234,234,240,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .card h2{
+      margin:0 0 10px;
+      font-size:18px;
+      letter-spacing:.2px;
+    }
+
+    .progress{
+      border:1px solid var(--line);
+      background:rgba(200,160,74,.08);
+      border-radius: var(--radius2);
+      padding:14px 14px;
+      margin-top:14px;
+    }
+    .progress .big{
+      font-size:18px;
+      font-weight:900;
+      margin:0 0 6px;
+    }
+    .progress .txt{
+      color:var(--muted);
+      font-size:14px;
+      margin:0 0 10px;
+    }
+    .bar{
+      height:10px;
+      background:rgba(234,234,240,.08);
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid rgba(234,234,240,.10);
+    }
+    .bar > div{
+      width:90%;
+      height:100%;
+      background:linear-gradient(90deg, var(--gold), var(--gold2));
+    }
+
+    .video{
+      position:relative;
+      border-radius: var(--radius);
+      overflow:hidden;
+      border:1px solid rgba(200,160,74,.22);
+      background:#000;
+      aspect-ratio:16/9;
+    }
+    .video iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+
+    .kpi{
+      display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px
+    }
+    @media (max-width: 520px){ .kpi{grid-template-columns:1fr} }
+
+    .pill{
+      border:1px solid rgba(200,160,74,.20);
+      background:rgba(200,160,74,.08);
+      padding:12px 12px; border-radius:14px; color:var(--muted);
+    }
+    .pill b{color:var(--text)}
+    ul{margin:10px 0 0; padding-left:18px; color:var(--muted)}
+    li{margin:8px 0}
+    .sectionTitle{
+      margin:30px 0 10px;
+      font-family:"Playfair Display", serif;
+      font-size:28px;
+    }
+    .hr{height:1px; background:rgba(200,160,74,.18); margin:18px 0}
+    .price{
+      font-size:38px; font-weight:950; letter-spacing:.2px;
+      background:linear-gradient(90deg, var(--gold), var(--gold2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      margin:6px 0 6px;
+    }
+    .note{color:rgba(234,234,240,.55); font-size:12.5px}
+    .twoCols{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+    @media (max-width: 920px){ .twoCols{grid-template-columns:1fr} }
+
+    .faq details{
+      border:1px solid rgba(234,234,240,.08);
+      background:rgba(12,12,17,.55);
+      border-radius:14px;
+      padding:12px 14px;
+      margin:10px 0;
+    }
+    .faq summary{cursor:pointer; font-weight:900}
+    .faq p{margin:10px 0 0; color:var(--muted)}
+
+    .footer{
+      margin-top:22px;
+      color:rgba(234,234,240,.55);
+      font-size:12px;
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap
+    }
+    .signature{
+      color:rgba(234,234,240,.50);
+      font-size:12px;
+      border-top:1px solid rgba(234,234,240,.08);
+      margin-top:18px; padding-top:14px;
+    }
+    .floating{
+      position:fixed; right:16px; bottom:16px;
+      z-index:50;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .floating a{
+      text-decoration:none;
+      padding:12px 14px;
+      border-radius:999px;
+      border:1px solid rgba(200,160,74,.35);
+      background:linear-gradient(180deg, rgba(200,160,74,.22), rgba(200,160,74,.10));
+      box-shadow: var(--shadow);
+      font-weight:950;
+      display:inline-flex; gap:10px; align-items:center; justify-content:center;
+    }
+    .floating .mini{
+      background:rgba(12,12,17,.70);
+      border:1px solid rgba(234,234,240,.12);
+      color:rgba(234,234,240,.72);
+      font-weight:900;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- BOTONES FLOTANTES -->
+  <div class="floating">
+    <a class="mini" href="#video">▶ Ver clase</a>
+    <a href="https://wa.me/message/JX6H4R7BGTT7I1" target="_blank" rel="noopener">✅ WhatsApp</a>
+  </div>
+
+  <main class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="name">Rafael García</div>
+        <div class="tag">Clase gratuita + preventa</div>
+      </div>
+      <div class="badge"><span class="dot"></span>Acceso inmediato + bonus por WhatsApp</div>
+    </div>
+
+    <!-- HERO -->
+    <h1>No te falta motivación. Te falta un sistema.</h1>
+    <p class="sub">
+      Si llevas meses (o años) empezando fuerte y abandonando… no es porque “no valgas”.
+      Es porque nadie te enseñó a construir constancia con estructura real.
+      En esta clase gratuita te explico el mecanismo exacto que te sabotea… y cómo romperlo.
+    </p>
+
+    <div class="ctaRow">
+      <a class="btn" href="#video">▶ Ver la clase gratis</a>
+      <a class="btn secondary" href="#preventa">Ver la preventa</a>
+      <a class="btn" href="https://wa.me/message/JX6H4R7BGTT7I1" target="_blank" rel="noopener">Completar acceso por WhatsApp</a>
+    </div>
+    <div class="micro">Sin spam. Solo acceso, recordatorios y el enlace directo.</div>
+
+    <div class="grid">
+      <!-- VIDEO -->
+      <section class="card" id="video">
+        <h2>▶ Clase gratuita: Constancia real (sin humo)</h2>
+
+        <div class="video" aria-label="Video de la clase">
+          <!-- CAMBIA ESTE src por tu vídeo (YouTube embed). Ejemplo: https://www.youtube.com/embed/VIDEO_ID -->
+          <iframe
+            src="https://www.youtube.com/embed/VIDEO_ID"
+            title="Clase gratuita"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="kpi">
+          <div class="pill"><b>Lo que vas a entender:</b><br>por qué “motivación” no es un plan.</div>
+          <div class="pill"><b>Lo que vas a hacer:</b><br>salir con 3 acciones hoy.</div>
+        </div>
+
+        <div class="progress">
+          <p class="big">Tu acceso está completado al 90%.</p>
+          <p class="txt">
+            Solo falta un paso para desbloquear la clase y recibir los bonus.
+            Entra al WhatsApp y te lo dejo todo organizado ahí.
+          </p>
+          <div class="bar" aria-label="Progreso 90%"><div></div></div>
+
+          <div class="ctaRow" style="margin-top:12px">
+            <a class="btn small" href="https://wa.me/message/JX6H4R7BGTT7I1" target="_blank" rel="noopener">✅ Completar acceso por WhatsApp</a>
+            <a class="btn small secondary" href="#faq">Ver preguntas</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESUMEN + FILTRO -->
+      <aside class="card">
+        <h2>Lo que te llevas en esta clase</h2>
+        <ul>
+          <li>Por qué tu problema <b>no es la fuerza de voluntad</b> (aunque lo parezca).</li>
+          <li>El bucle “empiezo–me castigo–abandono” y cómo se rompe.</li>
+          <li>Cómo crear constancia incluso con estrés, trabajo y vida social.</li>
+          <li>Qué medir cada semana para dejar de vivir en autoengaño.</li>
+          <li>El enfoque que convierte “quiero” en “lo hago”.</li>
+        </ul>
+
+        <div class="hr"></div>
+
+        <h2>Para quién SÍ / Para quién NO</h2>
+        <ul>
+          <li><b>SÍ:</b> si quieres un método serio, medible y con seguimiento.</li>
+          <li><b>SÍ:</b> si estás cansado de empezar y abandonar.</li>
+          <li><b>NO:</b> si buscas trucos rápidos o motivación de un día.</li>
+          <li><b>NO:</b> si quieres resultados sin compromiso.</li>
+        </ul>
+
+        <div class="hr"></div>
+
+        <a class="btn" href="https://wa.me/message/JX6H4R7BGTT7I1" target="_blank" rel="noopener">Entrar ahora por WhatsApp</a>
+        <div class="micro">Mensaje recomendado: “Rafa, quiero la clase y la info de la preventa.”</div>
+      </aside>
+    </div>
+
+    <!-- PREVENTA -->
+    <h3 class="sectionTitle" id="preventa">Preventa abierta: Pack de 5 mentorías</h3>
+    <section class="card">
+      <p class="sub" style="margin:0 0 12px">
+        Aquí no vendemos humo. Vendemos claridad, control y un sistema que te hace cumplir.
+        Estas mentorías no son “ánimo”. Son estructura.
+      </p>
+
+      <div class="twoCols">
+        <div>
+          <h2>Qué incluye</h2>
+          <ul>
+            <li><b>5 mentorías</b> con enfoque práctico y aplicable.</li>
+            <li>Guías y ejercicios para ejecutar cada semana.</li>
+            <li>Bonus: checklist de constancia + plantilla de seguimiento.</li>
+            <li>Acceso organizado y soporte por WhatsApp (según modalidad).</li>
+          </ul>
+
+          <div class="hr"></div>
+
+          <h2>Esto NO es teoría</h2>
+          <ul>
+            <li>Vas a salir con un plan.</li>
+            <li>Vas a medir lo que importa.</li>
+            <li>Vas a dejar de negociar contigo.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Precio preventa</h2>
+          <!-- CAMBIA AQUÍ -->
+          <div class="price">XX €</div>
+          <div class="note">*Precio de lanzamiento. Luego sube a XX €.</div>
+          <div class="note" style="margin-top:6px">Cierre: hasta <b>FECHA</b> o hasta <b>X plazas</b>.</div>
+
+          <div class="ctaRow" style="margin-top:14px">
+            <a class="btn" href="https://wa.me/message/JX6H4R7BGTT7I1" target="_blank" rel="noopener">Quiero entrar a la preventa (WhatsApp)</a>
+            <a class="btn secondary" href="#faq">Ver FAQ</a>
+          </div>
+
+          <div class="hr"></div>
+
+          <h2>Cierre (directo)</h2>
+          <p class="sub" style="margin:0">
+            Si has vivido el bucle de empezar–abandonar, ya sabes que el problema no era “no quererlo”.
+            Era no tener un sistema. Si estás listo para hacerlo serio, entra.
+          </p>
+
+          <div class="signature">Rafael García</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <h3 class="sectionTitle" id="faq">Preguntas frecuentes</h3>
+    <section class="faq">
+      <details>
+        <summary>¿Necesito estar motivado para que esto funcione?</summary>
+        <p>No. Justo por eso existe: para que no dependas de motivación, sino de estructura.</p>
+      </details>
+      <details>
+        <summary>¿Y si tengo horarios caóticos?</summary>
+        <p>Mejor. Aquí trabajamos con estructura mínima viable + seguimiento realista.</p>
+      </details>
+      <details>
+        <summary>¿Cómo entro a la preventa?</summary>
+        <p>Entras al WhatsApp, te paso el acceso y el método de pago, y lo tienes todo organizado.</p>
+      </details>
+      <details>
+        <summary>¿Esto es para hombres / mujeres?</summary>
+        <p>Para quien quiera hacerlo en serio. Si vienes a ejecutar, te sirve.</p>
+      </details>
+    </section>
+
+    <!-- CIERRE FINAL -->
+    <h3 class="sectionTitle">O lo haces con sistema… o repites el mismo año otra vez.</h3>
+    <section class="card">
+      <p class="sub" style="margin:0 0 14px">
+        Si estás cansado de intentarlo a medias, entra.
+        Si estás listo para cumplir, te llevo.
+      </p>
+      <div class="ctaRow">
+        <a class="btn" href="https://wa.me/message/JX6H4R7BGTT7I1" target="_blank" rel="noopener">Entrar ahora por WhatsApp</a>
+        <a class="btn secondary" href="#video">Volver a la clase</a>
+      </div>
+      <div class="signature">Rafael García</div>
+    </section>
+
+    <div class="footer">
+      <div>© <span id="year"></span> Rafael García</div>
+      <div>Diseño premium oscuro / dorado</div>
+    </div>
+  </main>
+
+  <script>
+    // Año automático
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
